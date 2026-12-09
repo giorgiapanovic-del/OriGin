@@ -1,6 +1,8 @@
 package com.betacom.origin.DTO.output;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -20,10 +22,12 @@ public class OrdersRes {
 	private LocalDateTime createdAt;
 	private String notes;
 	private String orderNumber;
-	private Long shippingCost;
+	private BigDecimal shippingCost;
 	private String status;
-	private Long totalAmount;
+	private BigDecimal totalAmount;
 	private LocalDateTime updatedAt;
 	private Integer shippingAddressId;
 	private Integer userId;
+	private List<OrderItemsRes> items;
+	private PaymentsRes payment;
 }

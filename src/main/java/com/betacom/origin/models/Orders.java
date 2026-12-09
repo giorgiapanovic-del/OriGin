@@ -1,12 +1,19 @@
 package com.betacom.origin.models;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
+
+import org.apache.catalina.User;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
@@ -20,6 +27,7 @@ public class Orders {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
 
+	@CreationTimestamp
 	@Column(name = "created_at")
 	private LocalDateTime createdAt;
 
@@ -30,21 +38,24 @@ public class Orders {
 	private String orderNumber;
 
 	@Column(name = "shipping_cost")
-	private Long shippingCost;
+	private BigDecimal shippingCost;
 
 	@Column(name = "status")
 	private String status;
 
 	@Column(name = "total_amount")
-	private Long totalAmount;
+	private BigDecimal totalAmount;
 
+	@UpdateTimestamp
 	@Column(name = "updated_at")
 	private LocalDateTime updatedAt;
 
-	@Column(name = "shipping_address_id")
-	private Integer shippingAddressId;
+	@ManyToOne
+	@JoinColumn(name = "shipping_address_id")
+	private Addresses shippingAddress;
 
-	@Column(name = "user_id")
-	private Integer userId;
+	@ManyToOne
+	@JoinColumn(name = "user_id")
+	private User user;
 }
 

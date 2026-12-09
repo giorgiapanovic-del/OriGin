@@ -20,5 +20,5 @@ public class OrderItemBotanicalsRes{
 	private String botanicalNameSnapshot;
 	private Long extraPriceSnapshot;
 	private Integer botanicalId;
-	private Integer orderItemId;
+	private Integer intensity;
 }

@@ -1,5 +1,6 @@
 package com.betacom.origin.DTO.output;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import lombok.AllArgsConstructor;
@@ -20,9 +21,9 @@ public class OrderItemsRes {
 	private String itemNameSnapshot;
 	private String itemType;
 	private Integer quantity;
-	private Long subtotal;
-	private Long unitPrice;
+	private BigDecimal subtotal;
+	private BigDecimal unitPrice;
 	private Integer customGinId;
-	private Integer orderId;
 	private Integer productId;
+	
 }

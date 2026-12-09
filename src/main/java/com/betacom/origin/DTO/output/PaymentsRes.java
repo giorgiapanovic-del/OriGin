@@ -1,5 +1,6 @@
 package com.betacom.origin.DTO.output;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import lombok.AllArgsConstructor;
@@ -17,7 +18,7 @@ import lombok.ToString;
 @ToString
 public class PaymentsRes{
 	private Integer id;
-	private Long amount;
+	private BigDecimal amount;
 	private LocalDateTime createdAt;
 	private LocalDateTime paidAt;
 	private String provider;
