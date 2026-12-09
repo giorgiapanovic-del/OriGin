@@ -18,7 +18,6 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
-
 import lombok.Getter;
 import lombok.Setter;
 
@@ -35,7 +34,7 @@ public class CustomGin {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_user", nullable = false)
-    private Users user;
+    private User user;
 
     @Column(
         name = "name",
@@ -43,6 +42,8 @@ public class CustomGin {
         length = 100
     )
     private String name;
+    
+    private String status;
 
     @Column(
         name = "created_at",

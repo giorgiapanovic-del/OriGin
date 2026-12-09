@@ -33,7 +33,7 @@ public class CartItems {
 
     @ManyToOne
     @JoinColumn(name = "custom_gin_id")
-    private CustomGins customGin; // nullable
+    private CustomGin customGin; // nullable
 
     @Column(nullable = false)
     private Integer quantity;
