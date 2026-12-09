@@ -1,5 +1,6 @@
 package com.betacom.origin.enums;
 
-public class Roles {
-
+public enum Roles {
+	USER,
+	ADMIN
 }
