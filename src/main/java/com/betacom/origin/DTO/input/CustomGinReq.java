@@ -14,30 +14,15 @@ import lombok.Setter;
 @Setter
 public class CustomGinReq {
 
-    @NotNull(
-        groups = ValidationGroup.Update.class,
-        message = "cgin-no-id"
-    )
+    @NotNull(groups = ValidationGroup.Update.class, message = "cgin-no-id")
     private Integer id;
 
-    @NotBlank(
-        groups = ValidationGroup.Create.class,
-        message = "cgin-name-ntfnd"
-    )
-    @Size(
-        max = 100,
-        message = "cgin-name-invalid"
-    )
+    @NotBlank(groups = ValidationGroup.Create.class, message = "cgin-name-ntfnd")
+    @Size(max = 100, message = "cgin-name-invalid")
     private String name;
 
-    @NotEmpty(
-        groups = ValidationGroup.Create.class,
-        message = "cgin-botanicals-ntfnd"
-    )
-    @Size(
-        max = 5,
-        message = "cgin-max-botanicals"
-    )
+    @NotEmpty(groups = ValidationGroup.Create.class, message = "cgin-botanicals-ntfnd")
+    @Size(max = 5, message = "cgin-max-botanicals")
     private List<@NotNull Integer> idBotanicals;
 
 }
