@@ -26,7 +26,7 @@ public class CartsMap {
 
         return CartsRes.builder()
                 .id(cart.getId())
-                .userId(cart.getUtente() != null ? cart.getUtente().getUserName() : null)
+                .userId(cart.getUser() != null ? cart.getUser().getUserName() : null)
                 .createdAt(cart.getCreatedAt())
                 .updatedAt(cart.getUpdatedAt())
                 .totalItems(totalItems)

@@ -11,7 +11,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
-
 import lombok.Getter;
 import lombok.Setter;
 
@@ -45,7 +44,7 @@ public class CustomGinBotanical {
         name = "id_botanical",
         nullable = false
     )
-    private Botanical botanical;
+    private Botanicals botanical;
 
     @Column(
         name = "extra_price_snapshot",
@@ -54,5 +53,8 @@ public class CustomGinBotanical {
         scale = 2
     )
     private BigDecimal extraPriceSnapshot;
+    
+    @Column(nullable = false)
+    private Integer Intensity;
 
 }

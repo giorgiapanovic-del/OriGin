@@ -68,7 +68,7 @@ public class AddressesImpl implements IAddressesService {
         }
         if (req.getIsDefault() != null) {
             if (Boolean.TRUE.equals(req.getIsDefault())) {
-                resetDefaultAddress(ad.getUtente().getUserName());
+                resetDefaultAddress(ad.getUser().getUserName());
             }
             ad.setIsDefault(req.getIsDefault());
         }
@@ -90,7 +90,7 @@ public class AddressesImpl implements IAddressesService {
         if (!utR.existsById(userId)) {
             throw new Exception("Utente not found");
         }
-        List<Addresses> lA = adR.findAllByUtenteUserId(userId);
+        List<Addresses> lA = adR.findAllByUserId(userId);
         return AddressesMap.buildAddressesRes(lA);
     }
 
@@ -110,7 +110,7 @@ public class AddressesImpl implements IAddressesService {
     }
 
     private void resetDefaultAddress(String userId) {
-        List<Addresses> userAddresses = adR.findAllByUtenteUserName(userId);
+        List<Addresses> userAddresses = adR.findAllByUserId(userId);
         for (Addresses existing : userAddresses) {
             if (Boolean.TRUE.equals(existing.getIsDefault())) {
                 existing.setIsDefault(false);
