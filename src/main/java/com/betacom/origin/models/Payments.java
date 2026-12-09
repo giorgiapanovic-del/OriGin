@@ -1,5 +1,6 @@
 package com.betacom.origin.models;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
@@ -22,9 +23,9 @@ public class Payments {
 	private Integer id;
 
 	@Column(name = "amount", nullable = false)
-	private Long amount;
+	private BigDecimal amount;
 
-	@Column(name = "created_at", updatable = false;)
+	@Column(name = "created_at", updatable = false)
 	private LocalDateTime createdAt;
 
 	@Column(name = "paid_at")

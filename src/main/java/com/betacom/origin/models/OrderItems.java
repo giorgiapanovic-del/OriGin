@@ -40,7 +40,7 @@ public class OrderItems {
 
 	@ManyToOne
 	@JoinColumn(name = "custom_gin_id")
-	private CustomGins customGin;
+	private CustomGin customGin;
 
 	@ManyToOne
 	@JoinColumn(name = "order_id", nullable = false)
