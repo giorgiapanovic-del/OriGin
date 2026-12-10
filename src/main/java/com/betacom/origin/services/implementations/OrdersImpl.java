@@ -129,7 +129,7 @@ public class OrdersImpl implements IOrdersService {
 
                 // Copia snapshot delle botaniche del custom gin
                 List<CustomGinBotanical> ginBotanicals = customGinBotanicalR
-                        .findAllByCustomGin_Id(ci.getCustomGin().getId());
+                        .findAllByCustomGinId(ci.getCustomGin().getId());
 
                 for (CustomGinBotanical cgb : ginBotanicals) {
                     OrderItemBotanicals oib = new OrderItemBotanicals();

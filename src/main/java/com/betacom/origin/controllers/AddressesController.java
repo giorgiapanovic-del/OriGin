@@ -37,7 +37,7 @@ public class AddressesController {
     }
 
     @GetMapping("/user/{userId}")
-    public  ResponseEntity<List<AddressesRes>> getByUserId(@PathVariable String userId) throws Exception {
+    public  ResponseEntity<List<AddressesRes>> getByUserId(@PathVariable Integer userId) throws Exception {
         log.debug("REST request to list addresses for user id: {}",userId);
         return ResponseEntity.ok(addressesService.listByUserId(userId));
     }

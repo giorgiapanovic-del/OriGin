@@ -31,12 +31,12 @@ public class AddressesImpl implements IAddressesService {
         User user = usR.findById(req.getUtente())
                 .orElseThrow(() -> new Exception("Utente not found"));
 
-        if (Boolean.TRUE.equals(req.getIsDefault())) {
-            resetDefaultAddress(user..getId());
+        if (Boolean.TRUE.equals(req.getIsDefault())) {            
+            resetDefaultAddress(user.getId());
         }
 
         Addresses ad = new Addresses();
-        ad.setUtente(user);
+        ad.setUser(user);
         ad.setStreet(req.getStreet());
         ad.setCity(req.getCity());
         ad.setPostalCode(req.getPostalCode());
@@ -88,10 +88,13 @@ public class AddressesImpl implements IAddressesService {
 
     public List<AddressesRes> listByUserId(Integer userId) throws Exception {
         log.debug("listByUserId {}", userId);
-        if (!utR.existsById(userId)) {
+
+        if (!usR.existsById(userId)) {
             throw new Exception("Utente not found");
         }
+
         List<Addresses> lA = adR.findAllByUserId(userId);
+
         return AddressesMap.buildAddressesRes(lA);
     }
 
@@ -120,9 +123,4 @@ public class AddressesImpl implements IAddressesService {
         }
     }
 
-	@Override
-	public List<AddressesRes> listByUserId(String userId) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
 }
