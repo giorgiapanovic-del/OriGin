@@ -14,7 +14,7 @@ import lombok.Setter;
 public class AddressesRes {
 	
 	private Integer id;
-	private String userId;
+	private Integer userId;
 	private String street;
 	private String city;
 	private String postalCode;

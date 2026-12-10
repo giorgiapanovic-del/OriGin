@@ -16,7 +16,7 @@ public class AddressesReq {
     private Integer id;
 
     @NotNull(groups = {ValidationGroup.Create.class, ValidationGroup.Update.class}, message = "ID utente is required")
-    private String utente;
+    private Integer utente;
 
     @NotBlank(groups = {ValidationGroup.Create.class, ValidationGroup.Update.class}, message = "Street is required")
     private String street;

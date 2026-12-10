@@ -16,7 +16,7 @@ public class AddressesMap {
 	public static AddressesRes buildAddressesRes(Addresses a) {
 		return AddressesRes.builder()
 				.id(a.getId())
-				.userId(a.getUser().getUserName())
+				.userId(a.getUser().getId())
 				.street(a.getStreet())
 				.city(a.getCity())
 				.postalCode(a.getPostalCode())
