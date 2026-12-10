@@ -163,7 +163,7 @@ public class CartsImpl implements ICartsService {
     }
 
     private BigDecimal calculateCustomGinPrice(Integer customGinId) {
-        List<CustomGinBotanical> associations = customGinBotR.findAllByCustomGin_Id(customGinId);
+        List<CustomGinBotanical> associations = customGinBotR.findAllByCustomGinId(customGinId);
         BigDecimal botanicalsExtra = associations.stream()
                 .map(cgb -> cgb.getExtraPriceSnapshot() != null ? cgb.getExtraPriceSnapshot() : BigDecimal.ZERO)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);

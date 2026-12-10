@@ -38,5 +38,9 @@ public class Addresses {
 	@Column(name = "is_default")
 	private Boolean isDefault;
 
+	
+
+	
+
 
 }

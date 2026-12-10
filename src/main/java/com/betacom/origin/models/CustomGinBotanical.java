@@ -55,6 +55,6 @@ public class CustomGinBotanical {
     private BigDecimal extraPriceSnapshot;
     
     @Column(nullable = false)
-    private Integer Intensity;
+    private Integer intensity;
 
 }

@@ -7,6 +7,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.betacom.origin.models.Addresses;
 
 public interface IAddressesRepository extends JpaRepository<Addresses, Integer>{
-	List<Addresses> findAllByUserId(String userId);
+	List<Addresses> findAllByUserId(Integer userId);
 
 }
