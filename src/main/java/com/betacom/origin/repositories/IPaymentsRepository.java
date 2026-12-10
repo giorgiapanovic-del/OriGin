@@ -8,8 +8,9 @@ import org.springframework.stereotype.Repository;
 import com.betacom.origin.models.Payments;
 
 @Repository
-public interface IPaymentsRepository extends JpaRepository<Payments, Integer>  {
-	
-	Optional<Payments> findByOrderId(Integer orderId);
-	Optional<Payments> findbyTransactionId(String transactionId);
+public interface IPaymentsRepository extends JpaRepository<Payments, Integer> {
+
+    Optional<Payments> findByOrderId(Integer orderId);
+
+    Optional<Payments> findByTransactionId(String transactionId);
 }

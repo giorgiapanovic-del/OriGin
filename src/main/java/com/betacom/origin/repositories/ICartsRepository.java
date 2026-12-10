@@ -10,6 +10,6 @@ import com.betacom.origin.models.Carts;
 @Repository
 public interface ICartsRepository extends JpaRepository<Carts, Integer> {
 
-    Optional<Carts> findByUtente_UserName(String userId);
+    Optional<Carts> findByUser_Id(Integer userId);
 
 }

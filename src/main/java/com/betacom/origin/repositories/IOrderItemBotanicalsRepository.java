@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import com.betacom.origin.models.OrderItemBotanicals;
 
 @Repository
-public interface IOrderItemBotanicalsRepository extends JpaRepository<OrderItemBotanicals, Integer>{
+public interface IOrderItemBotanicalsRepository extends JpaRepository<OrderItemBotanicals, Integer> {
 
-	List<OrderItemBotanicals> findAllByOrderitem(Integer orderItemId);
+    List<OrderItemBotanicals> findAllByOrderItemId(Integer orderItemId);
 }

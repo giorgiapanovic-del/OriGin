@@ -15,7 +15,7 @@ public class CartItemsReq {
     private Integer id;
 
     @NotNull(groups = ValidationGroup.Create.class, message = "User id is required")
-    private String userId;
+    private Integer userId;
 
     private Integer productId;
 

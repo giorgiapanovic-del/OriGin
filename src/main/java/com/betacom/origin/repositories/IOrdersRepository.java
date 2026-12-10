@@ -9,11 +9,11 @@ import org.springframework.stereotype.Repository;
 import com.betacom.origin.models.Orders;
 
 @Repository
-public interface IOrdersRepository extends JpaRepository<Orders, Integer>{
+public interface IOrdersRepository extends JpaRepository<Orders, Integer> {
 
-	List<Orders> findAllByUtenteUserNameOrderByCreatedAtDesc(String userId);
-	
-	List<Orders> findAllByStatusOrderByCreatedAtDesc(String status);
-	
-	Optional<Orders> findByOrderNumber(String orderNumber);
+    List<Orders> findAllByUserIdOrderByCreatedAtDesc(Integer userId);
+
+    List<Orders> findAllByStatusOrderByCreatedAtDesc(String status);
+
+    Optional<Orders> findByOrderNumber(String orderNumber);
 }

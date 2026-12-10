@@ -13,7 +13,7 @@ public interface IOrdersService {
 
     OrdersRes getByOrderNumber(String orderNumber) throws Exception;
 
-    List<OrdersRes> listByUser(String userId);
+    List<OrdersRes> listByUser(Integer userId);
 
     List<OrdersRes> listAll();
 

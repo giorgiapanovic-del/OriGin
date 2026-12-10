@@ -5,10 +5,10 @@ import com.betacom.origin.DTO.output.CartsRes;
 
 public interface ICartsService {
 
-    CartsRes getByUserId(String userId) throws Exception;
+    CartsRes getByUserId(Integer userId) throws Exception;
     void addItem(CartItemsReq req) throws Exception;
     void updateItemQuantity(CartItemsReq req) throws Exception;
     void removeItem(Integer cartItemId) throws Exception;
-    void clearCart(String userId) throws Exception;
+    void clearCart(Integer userId) throws Exception;
 
 }
