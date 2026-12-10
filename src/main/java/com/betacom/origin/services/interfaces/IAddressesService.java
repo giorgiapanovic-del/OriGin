@@ -12,6 +12,6 @@ public interface IAddressesService {
 	
 	List<AddressesRes> list();
 	AddressesRes getById (Integer id) throws Exception;
-	List<AddressesRes> listByUserId(String userId) throws Exception;
+	List<AddressesRes> listByUserId(Integer userId) throws Exception;
 
 }

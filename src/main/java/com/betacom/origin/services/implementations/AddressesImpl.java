@@ -9,7 +9,9 @@ import com.betacom.origin.DTO.input.AddressesReq;
 import com.betacom.origin.DTO.output.AddressesRes;
 import com.betacom.origin.mapper.AddressesMap;
 import com.betacom.origin.models.Addresses;
+import com.betacom.origin.models.User;
 import com.betacom.origin.repositories.IAddressesRepository;
+import com.betacom.origin.repositories.IUserRepository;
 import com.betacom.origin.services.interfaces.IAddressesService;
 
 import java.util.List;
@@ -30,11 +32,11 @@ public class AddressesImpl implements IAddressesService {
                 .orElseThrow(() -> new Exception("Utente not found"));
 
         if (Boolean.TRUE.equals(req.getIsDefault())) {
-            resetDefaultAddress(user.getUserName());
+            resetDefaultAddress(user.getId());
         }
 
         Addresses ad = new Addresses();
-        ad.setUtente(user);
+        ad.setUser(user);
         ad.setStreet(req.getStreet());
         ad.setCity(req.getCity());
         ad.setPostalCode(req.getPostalCode());
@@ -68,7 +70,7 @@ public class AddressesImpl implements IAddressesService {
         }
         if (req.getIsDefault() != null) {
             if (Boolean.TRUE.equals(req.getIsDefault())) {
-                resetDefaultAddress(ad.getUser().getUserName());
+                resetDefaultAddress(ad.getUser().getId());
             }
             ad.setIsDefault(req.getIsDefault());
         }
@@ -85,12 +87,16 @@ public class AddressesImpl implements IAddressesService {
     }
 
     @Override
-    public List<AddressesRes> listByUserId(String userId) throws Exception {
+    public List<AddressesRes> listByUserId(Integer userId) throws Exception {
+
         log.debug("listByUserId {}", userId);
-        if (!utR.existsById(userId)) {
+
+        if (!usR.existsById(userId)) {
             throw new Exception("Utente not found");
         }
+
         List<Addresses> lA = adR.findAllByUserId(userId);
+
         return AddressesMap.buildAddressesRes(lA);
     }
 
@@ -109,7 +115,7 @@ public class AddressesImpl implements IAddressesService {
         return AddressesMap.buildAddressesRes(ad);
     }
 
-    private void resetDefaultAddress(String userId) {
+    private void resetDefaultAddress(Integer userId) {
         List<Addresses> userAddresses = adR.findAllByUserId(userId);
         for (Addresses existing : userAddresses) {
             if (Boolean.TRUE.equals(existing.getIsDefault())) {
@@ -118,5 +124,4 @@ public class AddressesImpl implements IAddressesService {
             }
         }
     }
-}
 }
