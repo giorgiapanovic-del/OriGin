@@ -1,7 +1,7 @@
 package com.betacom.origin.DTO.output;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.util.List;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -25,5 +25,6 @@ public class OrderItemsRes {
 	private BigDecimal unitPrice;
 	private Integer customGinId;
 	private Integer productId;
+	private List<OrderItemBotanicalsRes> botanicals;
 	
 }

@@ -29,7 +29,7 @@ public class Carts {
 
     @OneToOne
     @JoinColumn(name = "user_id", nullable = false, unique = true)
-    private User utente;
+    private User user;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)

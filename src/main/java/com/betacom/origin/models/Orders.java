@@ -3,7 +3,6 @@ package com.betacom.origin.models;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-import org.apache.catalina.User;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -58,4 +57,3 @@ public class Orders {
 	@JoinColumn(name = "user_id")
 	private User user;
 }
-

@@ -32,7 +32,7 @@ public class CustomGinMap {
 
         return CustomGinRes.builder()
                 .id(cg.getId())
-                .userId(cg.getUser() != null ? cg.getUser().getUserName() : null)
+                .userId(cg.getUser() != null ? cg.getUser().getId() : null)
                 .name(cg.getName())
                 .status(cg.getStatus())
                 .createdAt(cg.getCreatedAt())
