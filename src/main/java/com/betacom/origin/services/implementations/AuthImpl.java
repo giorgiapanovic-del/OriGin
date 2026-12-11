@@ -7,8 +7,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import com.betacom.origin.DTO.input.LoginReq;
+import com.betacom.origin.DTO.input.RegisterReq;
 import com.betacom.origin.DTO.output.AuthRes;
 import com.betacom.origin.configurations.JwtService;
+import com.betacom.origin.enums.Roles;
 import com.betacom.origin.models.User;
 import com.betacom.origin.repositories.IUserRepository;
 import com.betacom.origin.services.interfaces.IAuthService;
@@ -46,6 +48,57 @@ public class AuthImpl implements IAuthService {
         res.setTokenType("Bearer");
         res.setUserName(user.getUserName());
         res.setRole(user.getRole().name());
+        return res;
+    }
+    
+    @Override
+    public AuthRes register(RegisterReq req) {
+
+        // Controllo lunghezza password in byte
+        if (req.getPassword().getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Invalid password");
+        }
+
+        // Controllo username duplicato
+        if (userR.existsByUserName(req.getUserName())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Username already exists");
+        }
+
+        // Controllo email duplicata
+        if (userR.existsByEmail(req.getEmail())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Email already exists");
+        }
+
+        // Creazione nuovo utente
+        User user = new User();
+
+        user.setUserName(req.getUserName());
+        user.setEmail(req.getEmail());
+        user.setFirstName(req.getFirstName());
+        user.setLastName(req.getLastName());
+        user.setBirthDate(req.getBirthDate());
+
+        // Password criptata
+        user.setPassword(passwordEncoder.encode(req.getPassword()));
+
+        // Valori gestiti dal backend
+        user.setRole(Roles.USER);
+        user.setIsActive(true);
+
+        // Salvataggio database
+        userR.save(user);
+
+        // Generazione risposta
+        AuthRes res = new AuthRes();
+
+        res.setAccessToken(jwtService.generateToken(user));
+        res.setTokenType("Bearer");
+        res.setUserName(user.getUserName());
+        res.setRole(user.getRole().name());
+
         return res;
     }
 

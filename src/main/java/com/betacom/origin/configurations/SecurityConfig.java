@@ -48,7 +48,7 @@ public class SecurityConfig {
                 .accessDeniedHandler((req, res, ex) -> res.setStatus(403)))
             .authorizeHttpRequests(a -> a
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/user").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/register","/api/user").permitAll()
                 .requestMatchers(HttpMethod.GET, "/rest/Products/listActive",
                     "/rest/Products/listFeatured", "/rest/Botanicals/listAvailable",
                     "/rest/Categories/listActive").permitAll()
