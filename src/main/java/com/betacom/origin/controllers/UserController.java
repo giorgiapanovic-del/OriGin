@@ -32,7 +32,7 @@ public class UserController {
 	
 	@PostMapping
     public ResponseEntity<Void> create(@Validated(ValidationGroup.Create.class) @RequestBody UserReq req) throws Exception {
-        log.debug("REST request to create user: {}", req);
+        log.debug("REST request to create user");
         userService.create(req);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }

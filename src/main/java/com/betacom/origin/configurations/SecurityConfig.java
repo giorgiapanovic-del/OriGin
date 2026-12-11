@@ -1,33 +1,81 @@
 package com.betacom.origin.configurations;
 
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+
+import com.betacom.origin.repositories.IUserRepository;
+
+import jakarta.servlet.DispatcherType;
 
 @Configuration
 public class SecurityConfig {
+    @Bean
+    PasswordEncoder getPasswordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
 
-	@Bean
-	PasswordEncoder getPasswordEncoder() {
-		return new BCryptPasswordEncoder();
-	}
+    @Bean
+    SecurityFilterChain securityFilterChain(HttpSecurity http, JwtService jwtService,
+            IUserRepository userR, CorsConfigurationSource corsSource) throws Exception {
+        http.cors(cors -> cors.configurationSource(corsSource))
+            // Bearer header only; revisit if authentication cookies are introduced.
+            .csrf(AbstractHttpConfigurer::disable)
+            .formLogin(AbstractHttpConfigurer::disable)
+            .httpBasic(AbstractHttpConfigurer::disable)
+            .logout(AbstractHttpConfigurer::disable)
+            .requestCache(AbstractHttpConfigurer::disable)
+            .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .exceptionHandling(e -> e
+                .authenticationEntryPoint((req, res, ex) -> {
+                    res.setHeader("WWW-Authenticate", "Bearer");
+                    res.setStatus(401);
+                })
+                .accessDeniedHandler((req, res, ex) -> res.setStatus(403)))
+            .authorizeHttpRequests(a -> a
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/user").permitAll()
+                .requestMatchers(HttpMethod.GET, "/rest/Products/listActive",
+                    "/rest/Products/listFeatured", "/rest/Botanicals/listAvailable",
+                    "/rest/Categories/listActive").permitAll()
+                .requestMatchers("/api/custom-gins", "/api/custom-gins/**").hasAnyRole("USER", "ADMIN")
+                .requestMatchers("/rest/Products/*", "/rest/Botanicals/*",
+                    "/rest/Categories/*", "/rest/ProductBotanicals/*").hasRole("ADMIN")
+                // Temporary: ownership checks not yet implemented for customers.
+                .requestMatchers("/api/user", "/api/user/*", "/api/addresses/*",
+                    "/api/carts/*", "/api/orders/*").hasRole("ADMIN")
+                // Payment simulation is not safe for real transactions.
+                .requestMatchers("/api/payments", "/api/payments/**").denyAll()
+                .anyRequest().denyAll())
+            .addFilterBefore(new JwtAuthenticationFilter(jwtService, userR),
+                    UsernamePasswordAuthenticationFilter.class);
+        return http.build();
+    }
 
-	@Bean
-	WebMvcConfigurer corsConfigure() {
-		return new WebMvcConfigurer() {
-			
-			@Override
-			public void addCorsMappings(CorsRegistry registry) {
-				registry.addMapping("/**")
-						.allowedOrigins("http://localhost:4200")
-						.allowedMethods("GET" , "POST" , "PATCH", "DELETE", "PUT")
-						.allowedHeaders("*")
-						.allowCredentials(true);
-			}
-		};
-	}
-
+    @Bean
+    CorsConfigurationSource corsConfigurationSource(
+            @Value("${origin.cors.allowed-origin}") String origin) {
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOrigins(List.of(origin));
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        config.setAllowCredentials(true);
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+        return source;
+    }
 }

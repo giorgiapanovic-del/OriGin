@@ -19,4 +19,6 @@ public interface ICartItemsRepository extends JpaRepository<CartItems, Integer> 
 
     void deleteAllByCart_Id(Integer cartId);
 
+	boolean existsByCustomGin_Id(Integer id);
+
 }

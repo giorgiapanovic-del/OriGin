@@ -1,4 +1,3 @@
-
 package com.betacom.origin.controllers;
 
 import java.security.Principal;
@@ -21,8 +20,6 @@ import org.springframework.web.server.ResponseStatusException;
 import com.betacom.origin.DTO.input.CustomGinReq;
 import com.betacom.origin.DTO.input.ValidationGroup;
 import com.betacom.origin.DTO.output.CustomGinRes;
-import com.betacom.origin.models.User;
-import com.betacom.origin.repositories.IUserRepository;
 import com.betacom.origin.services.interfaces.ICustomGinService;
 
 import jakarta.validation.groups.Default;
@@ -36,7 +33,6 @@ import lombok.extern.slf4j.Slf4j;
 public class CustomGinController {
 
     private final ICustomGinService customGinService;
-    private final IUserRepository userR;
 
     @PostMapping
     public ResponseEntity<Void> create(
@@ -125,24 +121,15 @@ public class CustomGinController {
     }
 
     private Integer getAuthenticatedUserId(Principal principal) {
-
         if (principal == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.UNAUTHORIZED,
-                    "Authentication required");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authentication required");
         }
-
-        User user = userR.findByUserName(principal.getName())
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED,
-                        "Authenticated user not found"));
-
-        if (!Boolean.TRUE.equals(user.getIsActive())) {
-            throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN,
-                    "User is not active");
+        try {
+            int id = Integer.parseInt(principal.getName());
+            if (id <= 0) throw new NumberFormatException();
+            return id;
+        } catch (NumberFormatException e) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid identity");
         }
-
-        return user.getId();
     }
 }

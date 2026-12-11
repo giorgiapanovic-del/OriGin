@@ -1,4 +1,3 @@
-
 package com.betacom.origin.services.implementations;
 
 import java.time.OffsetDateTime;
@@ -6,6 +5,8 @@ import java.util.List;
 import java.util.Locale;
 
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.betacom.origin.DTO.input.CustomGinReq;
 import com.betacom.origin.DTO.output.CustomGinRes;
@@ -157,7 +158,7 @@ public class CustomGinImpl implements ICustomGinService {
 
         return customGinR.findByIdAndUser_Id(id, userId)
                 .orElseThrow(() ->
-                    new Exception("Custom gin not found"));
+                    new ResponseStatusException(HttpStatus.NOT_FOUND, "Custom gin not found"));
     }
 
     private String validateName(String name)
@@ -184,14 +185,14 @@ public class CustomGinImpl implements ICustomGinService {
                 "Only draft custom gins can be modified or deleted");
         }
 
-        if (cartItemsR.existsById(
+        if (cartItemsR.existsByCustomGin_Id(
                 customGin.getId())) {
 
             throw new Exception(
                 "Custom gin is currently in a cart");
         }
 
-        if (orderItemsR.existsById(
+        if (orderItemsR.existsByCustomGin_Id(
                 customGin.getId())) {
 
             throw new Exception(

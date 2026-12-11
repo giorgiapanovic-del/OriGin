@@ -11,4 +11,6 @@ import com.betacom.origin.models.OrderItems;
 public interface IOrderItemsRepository extends JpaRepository<OrderItems, Integer>{
 	
 	List<OrderItems> findAllByOrderId(Integer orderId);
+
+	boolean existsByCustomGin_Id(Integer id);
 }
