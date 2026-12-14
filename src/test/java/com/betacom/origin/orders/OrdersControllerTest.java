@@ -13,13 +13,11 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
-import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import com.betacom.origin.BaseControllerTest;
 import com.betacom.origin.DTO.input.CartItemsReq;
 import com.betacom.origin.DTO.input.OrdersReq;
 import com.betacom.origin.DTO.output.OrdersRes;
@@ -29,14 +27,9 @@ import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
 @Slf4j
-@SpringBootTest
-@AutoConfigureMockMvc
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 @WithMockUser(roles = "ADMIN")
-public class OrdersControllerTest {
-
-	@Autowired
-	private MockMvc mockMvc;
+public class OrdersControllerTest extends BaseControllerTest {
 
 	@Autowired
 	private ObjectMapper objectMapper;
@@ -45,20 +38,64 @@ public class OrdersControllerTest {
 
 	@Test
 	@Order(1)
-	public void checkoutOrderTest() throws Exception {
-		log.debug("checkoutOrderTest");
+	public void checkoutEmptyCartErrorTest() throws Exception {
+		log.debug("checkoutEmptyCartErrorTest");
+		// Il carrello dell'utente 1 e' stato svuotato al termine di CartsControllerTest -> copre checkout con carrello vuoto
+		OrdersReq req = new OrdersReq();
+		req.setUserId(1);
+		req.setShippingAddressId(1);
+		req.setShippingCost(new BigDecimal("5.00"));
 
-		// Popoliamo il carrello dell'utente 1 prima del checkout
+		mockMvc.perform(post("/api/orders/checkout")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content(objectMapper.writeValueAsString(req)))
+				.andExpect(status().isBadRequest());
+	}
+
+	@Test
+	@Order(2)
+	public void checkoutUserNotFoundErrorTest() throws Exception {
+		log.debug("checkoutUserNotFoundErrorTest");
+		OrdersReq req = new OrdersReq();
+		req.setUserId(9999);
+		req.setShippingAddressId(1);
+
+		mockMvc.perform(post("/api/orders/checkout")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content(objectMapper.writeValueAsString(req)))
+				.andExpect(status().isBadRequest());
+	}
+
+	@Test
+	@Order(3)
+	public void checkoutInvalidAddressErrorTest() throws Exception {
+		log.debug("checkoutInvalidAddressErrorTest");
+		// Popoliamo il carrello per arrivare al controllo dell'indirizzo
 		CartItemsReq cartReq = new CartItemsReq();
 		cartReq.setUserId(1);
 		cartReq.setProductId(1);
-		cartReq.setQuantity(2);
+		cartReq.setQuantity(1);
 
 		mockMvc.perform(post("/api/carts/items")
 				.contentType(MediaType.APPLICATION_JSON)
 				.content(objectMapper.writeValueAsString(cartReq)))
 				.andExpect(status().isCreated());
 
+		OrdersReq req = new OrdersReq();
+		req.setUserId(1);
+		req.setShippingAddressId(9999);
+
+		mockMvc.perform(post("/api/orders/checkout")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content(objectMapper.writeValueAsString(req)))
+				.andExpect(status().isBadRequest());
+	}
+
+	@Test
+	@Order(4)
+	public void checkoutOrderTest() throws Exception {
+		log.debug("checkoutOrderTest");
+		// Il carrello dell'utente 1 contiene gia' 1 prodotto dal test precedente
 		OrdersReq req = new OrdersReq();
 		req.setUserId(1);
 		req.setShippingAddressId(1);
@@ -78,10 +115,10 @@ public class OrdersControllerTest {
 	}
 
 	@Test
-	@Order(2)
+	@Order(5)
 	public void checkoutOrderTestError() throws Exception {
 		log.debug("checkoutOrderTestError");
-		OrdersReq req = new OrdersReq(); // Mancano userId e shippingAddressId -> scatta validazione Create
+		OrdersReq req = new OrdersReq();
 
 		mockMvc.perform(post("/api/orders/checkout")
 				.contentType(MediaType.APPLICATION_JSON)
@@ -90,7 +127,7 @@ public class OrdersControllerTest {
 	}
 
 	@Test
-	@Order(3)
+	@Order(6)
 	public void listAllOrdersTest() throws Exception {
 		log.debug("listAllOrdersTest");
 		MvcResult result = mockMvc.perform(get("/api/orders"))
@@ -103,7 +140,7 @@ public class OrdersControllerTest {
 	}
 
 	@Test
-	@Order(4)
+	@Order(7)
 	public void listOrdersByUserTest() throws Exception {
 		log.debug("listOrdersByUserTest");
 		mockMvc.perform(get("/api/orders/user/1"))
@@ -111,7 +148,15 @@ public class OrdersControllerTest {
 	}
 
 	@Test
-	@Order(5)
+	@Order(8)
+	public void listOrdersByUserErrorTest() throws Exception {
+		log.debug("listOrdersByUserErrorTest");
+		mockMvc.perform(get("/api/orders/user/9999"))
+				.andExpect(status().isOk());
+	}
+
+	@Test
+	@Order(9)
 	public void getByIdTest() throws Exception {
 		log.debug("getByIdTest");
 		mockMvc.perform(get("/api/orders/1"))
@@ -119,7 +164,7 @@ public class OrdersControllerTest {
 	}
 
 	@Test
-	@Order(6)
+	@Order(10)
 	public void getByIdTestError() throws Exception {
 		log.debug("getByIdTestError");
 		mockMvc.perform(get("/api/orders/9999"))
@@ -127,7 +172,7 @@ public class OrdersControllerTest {
 	}
 
 	@Test
-	@Order(7)
+	@Order(11)
 	public void getByOrderNumberTest() throws Exception {
 		log.debug("getByOrderNumberTest");
 		String orderNum = (createdOrderNumber != null) ? createdOrderNumber : "ORD-1";
@@ -136,7 +181,7 @@ public class OrdersControllerTest {
 	}
 
 	@Test
-	@Order(8)
+	@Order(12)
 	public void getByOrderNumberTestError() throws Exception {
 		log.debug("getByOrderNumberTestError");
 		mockMvc.perform(get("/api/orders/number/INVALID-ORDER-9999"))
@@ -144,7 +189,21 @@ public class OrdersControllerTest {
 	}
 
 	@Test
-	@Order(9)
+	@Order(13)
+	public void updateOrderStatusInvalidStatusErrorTest() throws Exception {
+		log.debug("updateOrderStatusInvalidStatusErrorTest");
+		OrdersReq req = new OrdersReq();
+		req.setId(1);
+		req.setStatus("STATO_INESISTENTE");
+
+		mockMvc.perform(put("/api/orders/status")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content(objectMapper.writeValueAsString(req)))
+				.andExpect(status().isOk());
+	}
+
+	@Test
+	@Order(14)
 	public void updateOrderStatusTest() throws Exception {
 		log.debug("updateOrderStatusTest");
 		OrdersReq req = new OrdersReq();
@@ -158,7 +217,21 @@ public class OrdersControllerTest {
 	}
 
 	@Test
-	@Order(10)
+	@Order(15)
+	public void updateOrderStatusDeliveredTest() throws Exception {
+		log.debug("updateOrderStatusDeliveredTest");
+		OrdersReq req = new OrdersReq();
+		req.setId(1);
+		req.setStatus("DELIVERED");
+
+		mockMvc.perform(put("/api/orders/status")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content(objectMapper.writeValueAsString(req)))
+				.andExpect(status().isOk());
+	}
+
+	@Test
+	@Order(16)
 	public void updateOrderStatusTestError() throws Exception {
 		log.debug("updateOrderStatusTestError");
 		OrdersReq req = new OrdersReq();

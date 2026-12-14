@@ -8,6 +8,7 @@ import com.betacom.origin.auth.AuthControllerTest;
 import com.betacom.origin.botanicals.BotanicalsControllerTest;
 import com.betacom.origin.carts.CartsControllerTest;
 import com.betacom.origin.categories.CategoriesControllerTest;
+import com.betacom.origin.configurations.JwtServiceTest;
 import com.betacom.origin.customgin.CustomGinControllerTest;
 import com.betacom.origin.orders.OrdersControllerTest;
 import com.betacom.origin.payments.PaymentsControllerTest;
@@ -17,6 +18,8 @@ import com.betacom.origin.user.UserControllerTest;
 
 @Suite
 @SelectClasses({
+	OriGinBackendApplicationTests.class,
+	JwtServiceTest.class,
 	UserControllerTest.class,
 	AuthControllerTest.class,
 	AddressesControllerTest.class,

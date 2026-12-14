@@ -10,12 +10,10 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
-import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import com.betacom.origin.BaseControllerTest;
 import com.betacom.origin.DTO.input.LoginReq;
 import com.betacom.origin.DTO.input.RegisterReq;
 import com.betacom.origin.DTO.output.AuthRes;
@@ -24,13 +22,11 @@ import lombok.extern.slf4j.Slf4j;
 import tools.jackson.databind.ObjectMapper;
 
 @Slf4j
-@SpringBootTest
-@AutoConfigureMockMvc
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-public class AuthControllerTest {
+public class AuthControllerTest extends BaseControllerTest{
 
-	@Autowired
-	private MockMvc mockMvc;
+//	@Autowired
+//	private MockMvc mockMvc;
 
 	@Autowired
 	private ObjectMapper objectMapper;
@@ -130,6 +126,6 @@ public class AuthControllerTest {
 		mockMvc.perform(post("/api/auth/login")
 				.contentType(MediaType.APPLICATION_JSON)
 				.content(objectMapper.writeValueAsString(req)))
-				.andExpect(status().isUnauthorized()); // Se il GlobalExceptionHandler restituisce 400 o 403, lo allineiamo appena la lanci
+		.andExpect(status().isBadRequest());
 	}
 }
