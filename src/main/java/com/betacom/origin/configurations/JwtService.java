@@ -64,11 +64,17 @@ public class JwtService {
                 .verifyWith(signingKey)
                 .requireIssuer(issuer)
                 .requireAudience("origin-api")
-                .sig()
-                    .clear()
-                    .add(Jwts.SIG.HS256)
-                    .and()
                 .build();
+        
+//        this.parser = Jwts.parser()
+//                .verifyWith(signingKey)
+//                .requireIssuer(issuer)
+//                .requireAudience("origin-api")
+//                .sig()
+//                    .clear()
+//                    .add(Jwts.SIG.HS256)
+//                    .and()
+//                .build();
     }
 
     // Generate JWT access token

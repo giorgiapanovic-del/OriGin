@@ -4,7 +4,7 @@ import org.junit.platform.suite.api.SelectClasses;
 import org.junit.platform.suite.api.Suite;
 
 import com.betacom.origin.addresses.AddressesControllerTest;
-// import com.betacom.origin.auth.AuthControllerTest;
+import com.betacom.origin.auth.AuthControllerTest;
 import com.betacom.origin.botanicals.BotanicalsControllerTest;
 import com.betacom.origin.carts.CartsControllerTest;
 import com.betacom.origin.categories.CategoriesControllerTest;
@@ -18,7 +18,7 @@ import com.betacom.origin.user.UserControllerTest;
 @Suite
 @SelectClasses({
 	UserControllerTest.class,
-	// AuthControllerTest.class,
+	AuthControllerTest.class,
 	AddressesControllerTest.class,
 	CategoriesControllerTest.class,
 	BotanicalsControllerTest.class,
