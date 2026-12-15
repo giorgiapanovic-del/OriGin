@@ -1,4 +1,3 @@
-
 package com.betacom.origin.configurations;
 
 import java.util.List;
@@ -82,7 +81,9 @@ public class SecurityConfig {
                     "/rest/Products/listActive",
                     "/rest/Products/listFeatured",
                     "/rest/Botanicals/listAvailable",
-                    "/rest/Categories/listActive"
+                    "/rest/Categories/listActive",
+                    "/rest/Upload/getUrl",
+                    "/images/**"
                 ).permitAll()
 
                 // Custom Gins - USER e ADMIN
@@ -96,7 +97,8 @@ public class SecurityConfig {
                     "/rest/Products/*",
                     "/rest/Botanicals/*",
                     "/rest/Categories/*",
-                    "/rest/ProductBotanicals/*"
+                    "/rest/ProductBotanicals/*",
+                    "/rest/Upload/*"
                 ).hasRole("ADMIN")
 
                 // User management - ADMIN only
