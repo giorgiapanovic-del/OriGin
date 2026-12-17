@@ -72,6 +72,8 @@
 
     drop table if exists custom_gins cascade;
 
+    drop table if exists home cascade;
+
     drop table if exists order_item_botanicals cascade;
 
     drop table if exists order_items cascade;

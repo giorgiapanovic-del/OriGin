@@ -83,7 +83,8 @@ public class SecurityConfig {
                     "/rest/Botanicals/listAvailable",
                     "/rest/Categories/listActive",
                     "/rest/Upload/getUrl",
-                    "/images/**"
+                    "/images/**",
+                    "/api/home"
                 ).permitAll()
 
                 // Custom Gins - USER e ADMIN
