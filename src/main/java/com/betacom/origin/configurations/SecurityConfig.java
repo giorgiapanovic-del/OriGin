@@ -81,6 +81,7 @@ public class SecurityConfig {
                     "/rest/Products/listActive",
                     "/rest/Products/listFeatured",
                     "/rest/Botanicals/listAvailable",
+                    "/rest/Botanicals/listByCategory/**",
                     "/rest/Categories/listActive",
                     "/rest/Upload/getUrl",
                     "/images/**",
