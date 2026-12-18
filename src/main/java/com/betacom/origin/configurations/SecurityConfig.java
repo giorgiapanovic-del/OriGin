@@ -1,3 +1,4 @@
+
 package com.betacom.origin.configurations;
 
 import java.util.List;
@@ -13,6 +14,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -36,46 +39,79 @@ public class SecurityConfig {
             IUserRepository userR,
             CorsConfigurationSource corsSource) throws Exception {
 
-        http.cors(cors -> cors.configurationSource(corsSource))
+        CookieCsrfTokenRepository csrfRepository =
+                CookieCsrfTokenRepository.withHttpOnlyFalse();
 
-            .csrf(AbstractHttpConfigurer::disable)
+        csrfRepository.setCookiePath("/");
+
+        CsrfTokenRequestAttributeHandler csrfHandler =
+                new CsrfTokenRequestAttributeHandler();
+
+        http
+            .cors(cors ->
+                cors.configurationSource(corsSource)
+            )
+
+            // CSRF ATTIVO
+            .csrf(csrf -> csrf
+                .csrfTokenRepository(csrfRepository)
+                .csrfTokenRequestHandler(csrfHandler)
+            )
+
             .formLogin(AbstractHttpConfigurer::disable)
             .httpBasic(AbstractHttpConfigurer::disable)
             .logout(AbstractHttpConfigurer::disable)
             .requestCache(AbstractHttpConfigurer::disable)
 
             .sessionManagement(s ->
-                s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                s.sessionCreationPolicy(
+                    SessionCreationPolicy.STATELESS
+                )
+            )
 
             .exceptionHandling(e -> e
-                .authenticationEntryPoint((req, res, ex) -> {
-                    res.setHeader("WWW-Authenticate", "Bearer");
-                    res.setStatus(401);
-                })
+                .authenticationEntryPoint((req, res, ex) ->
+                    res.setStatus(401)
+                )
                 .accessDeniedHandler((req, res, ex) ->
-                    res.setStatus(403)))
+                    res.setStatus(403)
+                )
+            )
 
             .authorizeHttpRequests(a -> a
 
-                // Error dispatch
-                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                .dispatcherTypeMatchers(
+                    DispatcherType.ERROR
+                ).permitAll()
 
-                // Swagger / OpenAPI - accesso pubblico
+                // SWAGGER
                 .requestMatchers(
                     "/v3/api-docs/**",
                     "/swagger-ui/**",
                     "/swagger-ui.html"
                 ).permitAll()
 
-                // Authentication - accesso pubblico
+                // AUTH PUBBLICA
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/auth/login",
                     "/api/auth/register",
-                    "/api/user"
+                    "/api/auth/logout"
                 ).permitAll()
 
-                // Public GET endpoints
+                // CSRF
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/auth/csrf"
+                ).permitAll()
+
+                // UTENTE CORRENTE
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/auth/me"
+                ).authenticated()
+
+                // ENDPOINT PUBBLICI
                 .requestMatchers(
                     HttpMethod.GET,
                     "/rest/Products/listActive",
@@ -86,13 +122,13 @@ public class SecurityConfig {
                     "/images/**"
                 ).permitAll()
 
-                // Custom Gins - USER e ADMIN
+                // CUSTOM GINS
                 .requestMatchers(
                     "/api/custom-gins",
                     "/api/custom-gins/**"
                 ).hasAnyRole("USER", "ADMIN")
 
-                // Catalog management - ADMIN only
+                // CATALOGO ADMIN
                 .requestMatchers(
                     "/rest/Products/*",
                     "/rest/Botanicals/*",
@@ -101,7 +137,7 @@ public class SecurityConfig {
                     "/rest/Upload/*"
                 ).hasRole("ADMIN")
 
-                // User management - ADMIN only
+                // GESTIONE UTENTI
                 .requestMatchers(
                     "/api/user",
                     "/api/user/*",
@@ -110,13 +146,13 @@ public class SecurityConfig {
                     "/api/orders/*"
                 ).hasRole("ADMIN")
 
-                // Payments disabled
+                // PAGAMENTI DISABILITATI
                 .requestMatchers(
                     "/api/payments",
                     "/api/payments/**"
                 ).denyAll()
 
-                // All remaining endpoints denied
+                // TUTTO IL RESTO NEGATO
                 .anyRequest().denyAll()
             )
 
@@ -135,16 +171,25 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOrigins(List.of(origin));
+
         config.setAllowedMethods(List.of(
-            "GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "OPTIONS"
         ));
+
         config.setAllowedHeaders(List.of(
-            "Authorization", "Content-Type"
+            "Content-Type",
+            "X-XSRF-TOKEN"
         ));
+
         config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
-            new UrlBasedCorsConfigurationSource();
+                new UrlBasedCorsConfigurationSource();
 
         source.registerCorsConfiguration("/**", config);
 
